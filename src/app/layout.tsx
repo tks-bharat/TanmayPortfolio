@@ -1,28 +1,6 @@
 import type { Metadata } from 'next';
-import { Inter, Figtree, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '900'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-figtree',
-  display: 'swap',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-ibm-plex-mono',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Tanmay Kumar Shrivastava | AI Safety, NLP & Quantitative Research',
@@ -44,8 +22,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${figtree.variable} ${ibmPlexMono.variable} scroll-smooth`}
+      className="scroll-smooth"
+      style={
+        {
+          '--font-inter': "'Inter'",
+          '--font-figtree': "'Figtree'",
+          '--font-ibm-plex-mono': "'IBM Plex Mono'",
+        } as React.CSSProperties
+      }
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;900&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-[#f6f4f0] text-[#171412] antialiased selection:bg-[#ff4829] selection:text-[#f6f4f0]">
         {children}
         <Toaster />

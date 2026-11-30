@@ -83,7 +83,7 @@ export function Hero() {
         ],
       }}
       navCta={{ label: 'Contact', href: '#contact' }}
-      name={{ first: 'Tanmay', last: 'Shrivastava' }}
+      name={{ first: 'Tanmay', last: 'Kumar Shrivastava' }}
       intro={{
         roles: ['AI Safety & NLP', 'Quant Research', 'IIT Bhilai'],
         headline: ['Disentangling truth', 'inside neural models', 'and financial markets.'],
@@ -91,10 +91,10 @@ export function Hero() {
           'B.Tech in Data Science & AI at IIT Bhilai (2022–2026). Researcher at MATRA Lab, PAKDD 2026 & IEEE TKDE author, and WorldQuant BRAIN Quantitative Consultant.',
       }}
       portrait={{
-        src: '/assets/aistudio/image_74373aa9.png',
+        src: '/assets/tanmay-portrait.png',
         alt: 'Tanmay Kumar Shrivastava speaking at the International Quant Championship podium',
-        width: 800,
-        height: 800,
+        width: 1000,
+        height: 941,
       }}
       books={RESEARCH_BOOKS}
       bookCard={{
