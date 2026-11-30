@@ -8,7 +8,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
@@ -391,7 +391,7 @@ const MaskedWord = ({ text, delay, from, reverse = false }: MaskedWordProps) => 
               animate={started ? { transform: 'translateY(0%)' } : undefined}
               transition={reveal(reduceMotion, delay + order * MOTION.letterStagger, 1.05)}
             >
-              {letter}
+              {letter === ' ' ? '\u00A0' : letter}
             </m.span>
           </span>
         )
@@ -1299,6 +1299,10 @@ const HeroSection = () => {
   const pointerY = useMotionValue(0)
   const depthX = useSpring(pointerX, DEPTH_SPRING)
   const depthY = useSpring(pointerY, DEPTH_SPRING)
+  // Scale long last names (e.g. multi-word surnames) down so they fit the same horizontal span
+  const lastScaleStyle = {
+    '--ea-last-scale': Math.min(1, 11 / Math.max(NAME.last.length, 1)).toFixed(3),
+  } as CSSProperties
   const firstX = useTransform(depthX, value => value * -MOTION.depth.first)
   const firstY = useTransform(depthY, value => value * -MOTION.depth.first * 0.4)
   const lastX = useTransform(depthX, value => value * -MOTION.depth.last)
@@ -1402,7 +1406,7 @@ const HeroSection = () => {
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
             <div className='ea-figure'>
               <div className='ea-layer ea-layer-name ea-layer-base'>
-                <h1 className='ea-name font-ea-display font-black uppercase'>
+                <h1 className='ea-name font-ea-display font-black uppercase' style={lastScaleStyle}>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
 
                   <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
@@ -1416,7 +1420,7 @@ const HeroSection = () => {
 
               {spotActive && (
                 <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
-                  <div className='ea-name font-ea-display font-black uppercase'>
+                  <div className='ea-name font-ea-display font-black uppercase' style={lastScaleStyle}>
                     <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
                       {NAME.first}
                     </m.span>
@@ -1900,7 +1904,7 @@ const BLOCK_CSS = `
 
 .ea-name-last {
   align-self: flex-end;
-  font-size: 12.6cqw;
+  font-size: calc(12.6cqw * var(--ea-last-scale, 1));
   margin-right: -0.04em;
 }
 
@@ -1910,8 +1914,7 @@ const BLOCK_CSS = `
   width: 68cqw;
   height: 60cqw;
   margin: 4cqw 0 0 auto;
-  border-radius: 10px 10px 0 0;
-  background: var(--color-ea-paper);
+  background: transparent;
 }
 
 .ea-portrait {
@@ -1923,9 +1926,8 @@ const BLOCK_CSS = `
   height: 64cqw;
   object-fit: cover;
   object-position: 50% 12%;
-  border-radius: 10px 10px 0 0;
-  border: 1px solid rgb(23 20 18 / 0.14);
-  box-shadow: 0 20px 38px -18px rgb(23 20 18 / 0.35);
+  object-fit: contain;
+  object-position: 50% 100%;
 }
 
 .ea-intro {
@@ -2360,7 +2362,7 @@ const BLOCK_CSS = `
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.045em;
     margin: 0;
-    font-size: calc(128 * var(--ea-u));
+    font-size: calc(128 * var(--ea-u) * var(--ea-last-scale, 1));
   }
 
   .ea-figure::after {
@@ -2420,12 +2422,8 @@ const BLOCK_CSS = `
     left: var(--ea-portrait-left);
     width: var(--ea-portrait-w);
     height: var(--ea-portrait-h);
-    object-fit: cover;
-    object-position: 50% 12%;
-    border-radius: 12px 12px 0 0;
-    border: 1px solid rgb(23 20 18 / 0.14);
-    border-bottom: 0;
-    box-shadow: 0 24px 48px -20px rgb(23 20 18 / 0.35);
+    object-fit: contain;
+    object-position: 50% 100%;
   }
 
   .ea-intro {
