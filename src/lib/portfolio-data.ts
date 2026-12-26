@@ -78,6 +78,19 @@ export const PUBLICATIONS: PublicationItem[] = [
     tags: ["LLMs", "Knowledge Graphs", "Activation Steering", "Disentanglement"],
   },
   {
+    id: "eacl-2027-demo",
+    status: "Sole Author · Accepted",
+    venue: "EACL 2027 · System Demonstrations Track",
+    date: "2027",
+    title: "Persuasion Dynamics Workbench",
+    authors: "T. K. Shrivastava",
+    highlight: "150 multi-agent debates · 900 turns",
+    abstract:
+      "Open-source framework modeling stance shifts, concession trajectories, and rhetorical signals across 150 multi-agent LLM debates (900 turns), with turn-level stance probes and reproducible telemetry.",
+    link: "https://github.com/Tanmay-IITDSAI",
+    tags: ["Multi-Agent LLMs", "Persuasion", "NLP Probing", "Open Source"],
+  },
+  {
     id: "ieee-tkde",
     status: "First Author · Under Review",
     venue: "IEEE Transactions on Knowledge and Data Engineering (TKDE) Preprint",

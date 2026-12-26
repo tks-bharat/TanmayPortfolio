@@ -17,7 +17,7 @@ export function AboutSection() {
     try {
       const result = await generateAboutMeSummary({
         professionalExperience:
-          'B.Tech in Data Science and Artificial Intelligence at IIT Bhilai (2022 – May 2026; Degree Conferred October 24, 2026). Researcher at MATRA Lab with a peer-reviewed PAKDD 2026 paper (Springer LNCS 16600, presented in Hong Kong), first-author IEEE TKDE preprint, TMLR DC-GRPO manuscript, and IIT Bhilai AI/ML Safety course curation. Quantitative Research Consultant at WorldQuant BRAIN (International Quant Championship National Finals, #116 Data Creation Challenge), #1 ranked Financial Research Associate Intern at PredictRAM (2.202 Sharpe regime system), and Software & OCR Intern at Mega Forte Singapore.',
+          'B.Tech in Data Science and Artificial Intelligence at IIT Bhilai (2022 – May 2026; Degree Conferred October 24, 2026). Researcher at MATRA Lab with a peer-reviewed PAKDD 2026 paper (Springer LNCS 16600, presented in Hong Kong), a sole-authored EACL 2027 System Demonstrations paper (accepted), first-author IEEE TKDE preprint, TMLR DC-GRPO manuscript, and IIT Bhilai AI/ML Safety course curation. Program Committee Member for WSDM 2027 and reviewer for the Amazon Trusted AI Symposium 2027. Quantitative Research Consultant at WorldQuant BRAIN (International Quant Championship National Finals, #116 Data Creation Challenge), #1 ranked Financial Research Associate Intern at PredictRAM (2.202 Sharpe regime system), and Software & OCR Engineering Intern at Mega Forte Singapore.',
         aspirations:
           'Advancing mechanistic interpretability, knowledge-grounded activation steering, and uncertainty-conditioned alignment for trustworthy AI systems alongside rigorous quantitative market modeling.',
         interests:
@@ -92,7 +92,7 @@ export function AboutSection() {
                 ) : (
                   <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#171412]/85">
                     <p>
-                      I am <strong className="font-semibold text-[#171412]">{PERSONAL_INFO.name}</strong>, graduating
+                      I am <strong className="font-semibold text-[#171412]">{PERSONAL_INFO.name}</strong>, a graduate
                       with a {PERSONAL_INFO.degree} from {PERSONAL_INFO.institution} ({PERSONAL_INFO.academicDates},
                       conferred {PERSONAL_INFO.degreeConferred}).
                     </p>

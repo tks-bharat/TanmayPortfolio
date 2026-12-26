@@ -88,7 +88,7 @@ export function Hero() {
         roles: ['AI Safety & NLP', 'Quant Research', 'IIT Bhilai'],
         headline: ['Disentangling truth', 'inside neural models', 'and financial markets.'],
         description:
-          'B.Tech in Data Science & AI at IIT Bhilai (2022–2026). Researcher at MATRA Lab, PAKDD 2026 & IEEE TKDE author, and WorldQuant BRAIN Quantitative Consultant.',
+          'B.Tech in Data Science & AI at IIT Bhilai (2022–2026). Researcher at MATRA Lab, PAKDD 2026 & EACL 2027 author, and WorldQuant BRAIN Quantitative Consultant.',
       }}
       portrait={{
         src: '/assets/tanmay-portrait.png',

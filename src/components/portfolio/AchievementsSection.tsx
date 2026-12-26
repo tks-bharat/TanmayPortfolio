@@ -45,14 +45,14 @@ export function AchievementsSection() {
               </p>
             </div>
 
-            <div className="lg:col-span-8 bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 sm:p-7">
+            <div className="lg:col-span-8 bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 sm:p-7 flex flex-col">
               <div className="flex items-center gap-2 font-ea-mono text-[11px] uppercase tracking-[0.18em] text-[#ff4829] pb-4 border-b border-[#171412]/10">
                 <Compass className="h-4 w-4" />
                 <span>Campus Leadership · IIT Bhilai</span>
               </div>
-              <div className="divide-y divide-[#171412]/10">
+              <div className="flex-1 flex flex-col divide-y divide-[#171412]/10">
                 {CAMPUS_LEADERSHIP.map(lead => (
-                  <div key={lead.organization} className="py-4 first:pt-4 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div key={lead.organization} className="flex-1 py-4 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-3 content-center">
                     <div className="sm:col-span-5">
                       <p className="font-ea-display font-bold text-base text-[#171412]">{lead.role}</p>
                       <p className="font-ea-mono text-[11px] uppercase tracking-[0.12em] text-[#77716e] mt-0.5">

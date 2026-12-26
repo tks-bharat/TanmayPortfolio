@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 export const metadata: Metadata = {
   title: 'Tanmay Kumar Shrivastava | AI Safety, NLP & Quantitative Research',
   description:
-    'Editorial portfolio of Tanmay Kumar Shrivastava (B.Tech in Data Science & AI, IIT Bhilai 2022–2026) — research at MATRA Lab, PAKDD 2026 & IEEE TKDE publications, WorldQuant BRAIN, and quantitative systems.',
+    'Editorial portfolio of Tanmay Kumar Shrivastava (B.Tech in Data Science & AI, IIT Bhilai 2022–2026) — research at MATRA Lab, PAKDD 2026 & EACL 2027 publications, IEEE TKDE preprint, WorldQuant BRAIN, and quantitative systems.',
   openGraph: {
     title: 'Tanmay Kumar Shrivastava | AI Safety, NLP & Quantitative Research',
     description:
