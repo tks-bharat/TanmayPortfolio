@@ -119,16 +119,16 @@ export const PUBLICATIONS: PublicationItem[] = [
   },
   {
     id: "iitd-aamas-posters",
-    status: "Under Review at AAMAS 2027",
+    status: "Under Review · AAMAS 2027 Workshops & Amazon Trusted AI Symposium 2027",
     venue: "Workshop Posters · Yardi School of AI, IIT Delhi",
     date: "2026",
     title: "Who Gets a Voice? Contestable Standing in Agent Societies & Causal Liability Maps for Autonomous Agent Collectives",
     authors: "T. K. Shrivastava (with A. Kansal)",
     highlight: "Dual workshop posters · Multi-agent governance",
     abstract:
-      "Twin research posters presented at the Yardi School of AI, IIT Delhi (2026) and currently under review at AAMAS 2027, formalizing contestable standing and causal accountability graphs across autonomous multi-agent collectives.",
-    doiOrId: "Yardi School of AI, IIT Delhi · AAMAS 2027 Submission",
-    tags: ["Agent Societies", "AI Governance", "Causal Liability", "AAMAS 2027"],
+      "Twin research posters presented at the Yardi School of AI, IIT Delhi (2026). Now under review at AAMAS 2027 Workshops and the non-archival Amazon Trusted AI Symposium 2027. The work formalizes contestable standing and causal accountability graphs across autonomous multi-agent collectives.",
+    doiOrId: "Yardi School of AI, IIT Delhi · AAMAS 2027 Workshops & Trusted AI Symposium 2027 Submissions",
+    tags: ["Agent Societies", "AI Governance", "Causal Liability", "AAMAS 2027 Workshops", "Trusted AI 2027"],
   },
 ];
 
