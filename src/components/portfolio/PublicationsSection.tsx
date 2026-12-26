@@ -62,7 +62,8 @@ export function PublicationsSection() {
             {PUBLICATIONS.map((pub, index) => (
               <article
                 key={pub.id}
-                className="group bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 sm:p-8 hover:border-[#171412]/35 transition-colors"
+                id={`pub-${pub.id}`}
+                className="scroll-mt-28 group bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 sm:p-8 hover:border-[#171412]/35 transition-colors"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <div className="lg:col-span-2 flex lg:flex-col justify-between gap-2">

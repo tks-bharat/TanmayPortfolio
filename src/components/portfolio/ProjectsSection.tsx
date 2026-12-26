@@ -96,7 +96,8 @@ export function ProjectsSection() {
             {visibleProjects.map((project, idx) => (
               <article
                 key={project.id}
-                className="group bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-[#171412]/35 transition-colors"
+                id={`project-${project.id}`}
+                className="scroll-mt-28 group bg-[#fbf9f5] border border-[#171412]/12 rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-[#171412]/35 transition-colors"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#171412]/10">
