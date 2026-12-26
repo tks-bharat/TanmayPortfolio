@@ -210,18 +210,6 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
 
 export const EXTERNSHIPS: ExperienceItem[] = [
   {
-    role: "NASCAR Sponsorship ROI Extern",
-    company: "NY Racing Team (via Extern)",
-    period: "Apr 2026 – Present",
-    category: "externship",
-    metric: "Multi-Factor ROI Model",
-    description:
-      "Developing a multi-factor Sponsorship ROI scoring model integrating race telemetry, social visibility, and sponsor brand exposure datasets in Python.",
-    highlights: [
-      "Remote · Part-time · Feature engineering with Pandas/NumPy and automated web scraping.",
-    ],
-  },
-  {
     role: "Deal Sourcing & Startup Analysis Extern",
     company: "Mangusta Capital (via Extern)",
     period: "Jan 2026 – Apr 2026",
@@ -488,6 +476,11 @@ export const ACADEMIC_SERVICE = [
     role: "Program Committee Member",
     venue: "WSDM 2027 (ACM International Conference on Web Search and Data Mining)",
     detail: "Peer reviewer evaluating submissions across information retrieval, knowledge graphs, and language model systems.",
+  },
+  {
+    role: "Reviewer",
+    venue: "Amazon Trusted AI Symposium",
+    detail: "Reviewed 5 papers on trustworthy and responsible AI.",
   },
 ];
 
