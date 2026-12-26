@@ -479,8 +479,8 @@ export const ACADEMIC_SERVICE = [
   },
   {
     role: "Reviewer",
-    venue: "Amazon Trusted AI Symposium",
-    detail: "Reviewed 5 papers on trustworthy and responsible AI.",
+    venue: "Amazon Trusted AI Symposium 2027 (AWS Public Policy & Amazon AGI · New Delhi)",
+    detail: "Reviewed 5 submissions for the invitation-only symposium on safe and reliable AI, organized with IIT Delhi.",
   },
 ];
 
