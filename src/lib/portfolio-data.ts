@@ -87,7 +87,7 @@ export const PUBLICATIONS: PublicationItem[] = [
     highlight: "150 multi-agent debates · 900 turns",
     abstract:
       "Open-source framework modeling stance shifts, concession trajectories, and rhetorical signals across 150 multi-agent LLM debates (900 turns), with turn-level stance probes and reproducible telemetry.",
-    link: "https://github.com/Tanmay-IITDSAI",
+    link: "https://github.com/Tanmay-IITDSAI/Belief-Debate-Analyzer",
     tags: ["Multi-Agent LLMs", "Persuasion", "NLP Probing", "Open Source"],
   },
   {
@@ -286,7 +286,7 @@ export const PROJECTS: ProjectItem[] = [
       "Built an extensible debate harness with turn-level stance probes, rhetorical feature extraction, and reproducible multi-agent telemetry.",
     technologies: "Python, Multi-Agent LLMs, NLP Probing, Rhetorical Modeling, Open-Source Workbench",
     impact: "900 structured debate turns across 150 paired runs; accepted to EACL 2027 System Demonstrations.",
-    link: "https://github.com/Tanmay-IITDSAI",
+    link: "https://github.com/Tanmay-IITDSAI/Belief-Debate-Analyzer",
     isPrivate: false,
   },
   {
