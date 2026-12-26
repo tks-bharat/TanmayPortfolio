@@ -5,7 +5,6 @@ import { motion } from 'motion/react'
 import { Github, Info, Loader2, ArrowUpRight } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '@/lib/portfolio-data'
 import { generateProjectCaseStudy } from '@/ai/flows/generate-project-case-study'
-import { useToast } from '@/hooks/use-toast'
 import {
   Dialog,
   DialogContent,
@@ -27,7 +26,6 @@ export function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
   const [loadingStudy, setLoadingStudy] = useState(false)
   const [caseStudy, setCaseStudy] = useState<string | null>(null)
-  const { toast } = useToast()
 
   const visibleProjects = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.track === filter)
 
@@ -47,11 +45,6 @@ export function ProjectsSection() {
       setCaseStudy(result.caseStudy)
     } catch (error) {
       console.error('Failed to generate case study:', error)
-      toast({
-        variant: 'destructive',
-        title: 'Case study generation failed',
-        description: 'Showing the project summary instead.',
-      })
     } finally {
       setLoadingStudy(false)
     }
@@ -194,7 +187,7 @@ export function ProjectsSection() {
                   {activeProject.title}
                 </DialogTitle>
                 <DialogDescription className="text-[#77716e]">
-                  Technical Overview &amp; AI-Synthesized Case Study
+                  {caseStudy ? 'Technical Overview & AI-Synthesized Case Study' : 'Technical Overview & Case Study'}
                 </DialogDescription>
               </DialogHeader>
 
