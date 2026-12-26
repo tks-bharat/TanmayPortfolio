@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   Bot,
@@ -12,8 +12,13 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react'
+import { PROJECTS, WORK_EXPERIENCE } from '@/lib/portfolio-data'
 
-type ConceptLink = { label: string; href: string }
+type ConceptLink =
+  | { pub: keyof typeof PUB_LABELS; note?: string }
+  | { project: string }
+  | { experience: string }
+  | { label: string; href: string }
 
 type Concept = {
   id: string
@@ -26,6 +31,32 @@ type Concept = {
   links: ConceptLink[]
 }
 
+// Short publication labels; ids must match PUBLICATIONS so the anchors resolve.
+const PUB_LABELS = {
+  'pakdd-2026': 'Disentangling Style & Semantics · PAKDD 2026',
+  'eacl-2027-demo': 'Persuasion Dynamics Workbench · EACL 2027',
+  'ieee-tkde': 'KG-Gated Defactualization · IEEE TKDE preprint',
+  'dc-grpo-tmlr': 'The Weight of Consensus · DC-GRPO (TMLR)',
+  'iitd-aamas-posters': 'Who Gets a Voice? · AAMAS 2027 Workshops',
+} as const
+
+function resolveLink(link: ConceptLink): { label: string; href: string } {
+  if ('pub' in link) {
+    const base = PUB_LABELS[link.pub]
+    return { label: link.note ? `${link.note} · ${base.split(' · ').slice(1).join(' · ')}` : base, href: `#pub-${link.pub}` }
+  }
+  if ('project' in link) {
+    const project = PROJECTS.find(p => p.id === link.project)
+    return { label: project?.title ?? link.project, href: `#project-${link.project}` }
+  }
+  if ('experience' in link) {
+    const job = WORK_EXPERIENCE.find(e => e.company.includes(link.experience))
+    const company = job ? job.company.split(' (')[0].split(' · ')[0] : link.experience
+    return { label: job ? `${job.role} · ${company}` : link.experience, href: '#experience' }
+  }
+  return link
+}
+
 const CONCEPTS: Concept[] = [
   {
     id: 'multi-agent',
@@ -35,9 +66,9 @@ const CONCEPTS: Concept[] = [
     y: 12,
     summary: 'How groups of LLM agents argue, persuade, and share responsibility.',
     links: [
-      { label: 'Persuasion Dynamics Workbench · EACL 2027', href: '#pub-eacl-2027-demo' },
-      { label: 'Contestable Standing & Causal Liability posters', href: '#pub-iitd-aamas-posters' },
-      { label: 'veri-TA-serum: Deception Mirror AI', href: '#project-veritaserum' },
+      { pub: 'eacl-2027-demo' },
+      { pub: 'iitd-aamas-posters' },
+      { project: 'veritaserum' },
     ],
   },
   {
@@ -47,9 +78,9 @@ const CONCEPTS: Concept[] = [
     y: 12,
     summary: 'Accountability and standing for autonomous agents, plus AI policy work.',
     links: [
-      { label: 'Contestable Standing & Causal Liability posters', href: '#pub-iitd-aamas-posters' },
+      { pub: 'iitd-aamas-posters' },
       { label: 'Reviewer · Amazon Trusted AI Symposium 2027', href: '#achievements' },
-      { label: 'MeitY delegate · India AI Impact Summit', href: '#achievements' },
+      { label: 'MeitY Ministerial Nominee & Delegate', href: '#achievements' },
     ],
   },
   {
@@ -60,11 +91,11 @@ const CONCEPTS: Concept[] = [
     y: 12,
     summary: 'Reducing hallucination, checking deception, and teaching AI safety.',
     links: [
-      { label: 'KG-guided steering · PAKDD 2026', href: '#pub-pakdd-2026' },
-      { label: 'SACAS: risk-aware activation steering', href: '#project-sacas' },
-      { label: 'veri-TA-serum: Deception Mirror AI', href: '#project-veritaserum' },
-      { label: 'AI/ML Safety course curation · IIT Bhilai', href: '#about' },
-      { label: 'BlueDot Technical AI Safety cohort', href: '#achievements' },
+      { pub: 'pakdd-2026' },
+      { project: 'sacas' },
+      { project: 'veritaserum' },
+      { label: 'Institute Course Curation — ‘AI/ML Safety’', href: '#about' },
+      { label: 'BlueDot Impact Technical AI Safety Cohort', href: '#achievements' },
     ],
   },
   {
@@ -74,9 +105,9 @@ const CONCEPTS: Concept[] = [
     y: 12,
     summary: 'Looking inside the residual stream to see what steering changes.',
     links: [
-      { label: 'SACAS: risk-aware activation steering', href: '#project-sacas' },
-      { label: 'KG-gated defactualization · IEEE TKDE', href: '#pub-ieee-tkde' },
-      { label: 'BlueDot Technical AI Safety cohort', href: '#achievements' },
+      { project: 'sacas' },
+      { pub: 'ieee-tkde' },
+      { label: 'BlueDot Impact Technical AI Safety Cohort', href: '#achievements' },
     ],
   },
   {
@@ -87,9 +118,9 @@ const CONCEPTS: Concept[] = [
     y: 38,
     summary: 'Checking that metrics and rewards measure what they claim to measure.',
     links: [
-      { label: 'Reward-validity gate · DC-GRPO (TMLR)', href: '#pub-dc-grpo-tmlr' },
-      { label: 'Broadcast News Repetition Analysis', href: '#project-news-visualization' },
-      { label: 'Program Committee · WSDM 2027', href: '#achievements' },
+      { pub: 'dc-grpo-tmlr', note: 'Reward-validity gate' },
+      { project: 'news-visualization' },
+      { label: 'Program Committee Member · WSDM 2027', href: '#achievements' },
     ],
   },
   {
@@ -100,9 +131,9 @@ const CONCEPTS: Concept[] = [
     y: 38,
     summary: 'Changing model behaviour at inference time without retraining.',
     links: [
-      { label: 'KG-guided steering · PAKDD 2026', href: '#pub-pakdd-2026' },
-      { label: 'KG-gated defactualization · IEEE TKDE', href: '#pub-ieee-tkde' },
-      { label: 'SACAS: risk-aware activation steering', href: '#project-sacas' },
+      { pub: 'pakdd-2026' },
+      { pub: 'ieee-tkde' },
+      { project: 'sacas' },
     ],
   },
   {
@@ -112,9 +143,9 @@ const CONCEPTS: Concept[] = [
     y: 38,
     summary: 'Knowing when a model, or a market signal, should not be trusted.',
     links: [
-      { label: 'S3E consensus weighting · DC-GRPO (TMLR)', href: '#pub-dc-grpo-tmlr' },
-      { label: 'SACAS selective prediction (41% coverage)', href: '#project-sacas' },
-      { label: 'Market regime detection · PredictRAM', href: '#experience' },
+      { pub: 'dc-grpo-tmlr', note: 'S3E consensus weighting' },
+      { project: 'sacas' },
+      { experience: 'PredictRAM' },
     ],
   },
   {
@@ -124,10 +155,10 @@ const CONCEPTS: Concept[] = [
     y: 64,
     summary: 'Applied computer vision, from OCR grading to medical imaging.',
     links: [
-      { label: 'TanmayOCR · Mega Forte (Singapore)', href: '#experience' },
-      { label: '33GB Chest X-Ray Disease Prediction', href: '#project-xray-prediction' },
-      { label: 'American Sign Language Recognition CNN', href: '#project-asl-recognition' },
-      { label: 'Intelligent Highway Watch (Night-Time)', href: '#project-highway-watch' },
+      { experience: 'Mega Forte' },
+      { project: 'xray-prediction' },
+      { project: 'asl-recognition' },
+      { project: 'highway-watch' },
     ],
   },
   {
@@ -138,7 +169,7 @@ const CONCEPTS: Concept[] = [
     y: 64,
     summary: 'Post-training LLMs with group-relative policy optimization.',
     links: [
-      { label: 'The Weight of Consensus · DC-GRPO (TMLR)', href: '#pub-dc-grpo-tmlr' },
+      { pub: 'dc-grpo-tmlr' },
       { label: 'DC-GRPO project page', href: 'https://tks-bharat.github.io/DC-GRPO/' },
     ],
   },
@@ -150,9 +181,9 @@ const CONCEPTS: Concept[] = [
     y: 64,
     summary: 'Grounding generation in structured facts to keep entities correct.',
     links: [
-      { label: 'KG-guided steering · PAKDD 2026', href: '#pub-pakdd-2026' },
-      { label: 'KG-gated defactualization · IEEE TKDE', href: '#pub-ieee-tkde' },
-      { label: 'SACAS: risk-aware activation steering', href: '#project-sacas' },
+      { pub: 'pakdd-2026' },
+      { pub: 'ieee-tkde' },
+      { project: 'sacas' },
     ],
   },
   {
@@ -163,9 +194,9 @@ const CONCEPTS: Concept[] = [
     y: 64,
     summary: 'Market-neutral alpha signals and regime models, tested with care.',
     links: [
-      { label: 'Quantitative Research Consultant · WorldQuant BRAIN', href: '#experience' },
-      { label: '#1 Research Associate · PredictRAM (2.202 Sharpe)', href: '#experience' },
-      { label: 'GST irregular transaction detection', href: '#project-gst-analytics' },
+      { experience: 'WorldQuant' },
+      { experience: 'PredictRAM' },
+      { project: 'gst-analytics' },
     ],
   },
   {
@@ -174,7 +205,7 @@ const CONCEPTS: Concept[] = [
     x: 24,
     y: 88,
     summary: 'Translation for languages with very little data, like Tibetan.',
-    links: [{ label: 'English→Tibetan study · DC-GRPO (TMLR)', href: '#pub-dc-grpo-tmlr' }],
+    links: [{ pub: 'dc-grpo-tmlr', note: 'English→Tibetan study' }],
   },
   {
     id: 'retrieval',
@@ -182,7 +213,7 @@ const CONCEPTS: Concept[] = [
     x: 50,
     y: 88,
     summary: 'Finding the right document fast: dense indexes and rerankers.',
-    links: [{ label: 'Intelligent Helper in Writing Problems', href: '#project-writing-helper' }],
+    links: [{ project: 'writing-helper' }],
   },
 ]
 
@@ -208,22 +239,49 @@ const EDGES: [string, string][] = [
 
 const BY_ID = Object.fromEntries(CONCEPTS.map(c => [c.id, c])) as Record<string, Concept>
 
-function neighborsOf(id: string) {
+function neighborsOf(id: string): Set<string> {
   return new Set(EDGES.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])))
+}
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return reduced
 }
 
 export function ConceptNetwork() {
   const [selected, setSelected] = useState<string | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
+  const [size, setSize] = useState({ w: 1000, h: 440 })
+  const canvasRef = useRef<HTMLDivElement>(null)
+  const reducedMotion = usePrefersReducedMotion()
+
+  useEffect(() => {
+    const el = canvasRef.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (width > 0 && height > 0) setSize({ w: width, h: height })
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const focus = hovered ?? selected
-  const neighbors = useMemo(() => (focus ? neighborsOf(focus) : new Set<string>()), [focus])
+  const neighborList = useMemo(() => (focus ? [...neighborsOf(focus)] : []), [focus])
   const active = selected ? BY_ID[selected] : null
+  const px = (c: Concept) => ({ x: (c.x / 100) * size.w, y: (c.y / 100) * size.h })
 
   const nodeState = (id: string) => {
     if (!focus) return 'idle'
     if (id === focus) return 'focus'
-    return neighbors.has(id) ? 'near' : 'dim'
+    return neighborList.includes(id) ? 'near' : 'dim'
   }
 
   const toggle = (id: string) => setSelected(prev => (prev === id ? null : id))
@@ -232,6 +290,7 @@ export function ConceptNetwork() {
     const state = nodeState(c.id)
     const primary = Boolean(c.icon)
     const Icon = c.icon
+    const order = neighborList.indexOf(c.id)
     return (
       <button
         key={c.id}
@@ -242,20 +301,27 @@ export function ConceptNetwork() {
         onFocus={() => setHovered(c.id)}
         onBlur={() => setHovered(null)}
         aria-pressed={selected === c.id}
-        style={positioned ? { left: `${c.x}%`, top: `${c.y}%` } : undefined}
+        style={{
+          ...(positioned ? { left: `${c.x}%`, top: `${c.y}%` } : {}),
+          // Neighbours light up one after another, as the signal reaches them.
+          transitionDelay: state === 'near' ? `${180 + order * 70}ms` : '0ms',
+        }}
         className={[
-          positioned ? 'absolute -translate-x-1/2 -translate-y-1/2' : '',
-          'inline-flex items-center gap-2.5 whitespace-nowrap px-4 py-2.5 text-sm sm:text-base transition-all duration-200',
+          positioned ? 'absolute -translate-x-1/2 -translate-y-1/2' : 'relative',
+          'inline-flex items-center gap-2.5 whitespace-nowrap px-4 py-2.5 text-sm sm:text-base transition-all duration-300',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4829]',
           primary
             ? 'bg-[#fbf9f5] border border-[#171412] text-[#171412] font-medium'
             : 'bg-[#f6f4f0] border border-[#171412]/15 text-[#77716e]',
-          state === 'focus' ? '!bg-[#171412] !text-[#f6f4f0] !border-[#171412] shadow-lg scale-105 z-10' : '',
-          state === 'near' ? '!border-[#ff4829] !text-[#171412]' : '',
+          state === 'focus' ? '!bg-[#171412] !text-[#f6f4f0] !border-[#171412] shadow-lg scale-105 z-20' : 'z-10',
+          state === 'near' ? '!border-[#ff4829] !text-[#171412] !bg-[#fbf9f5] scale-[1.03] shadow-[0_0_0_3px_rgba(255,72,41,0.12)]' : '',
           state === 'dim' ? 'opacity-35' : '',
         ].join(' ')}
       >
-        {Icon && <Icon className={`h-4 w-4 ${state === 'focus' ? 'text-[#ff4829]' : 'text-[#ff4829]'}`} />}
+        {state === 'focus' && (
+          <span aria-hidden className="cn-ripple pointer-events-none absolute inset-0 border-2 border-[#ff4829]" />
+        )}
+        {Icon && <Icon className="h-4 w-4 text-[#ff4829]" />}
         <span>{c.label}</span>
       </button>
     )
@@ -268,16 +334,20 @@ export function ConceptNetwork() {
           Research Concept Map
         </p>
         <p className="font-ea-mono text-[11px] uppercase tracking-[0.14em] text-[#77716e]">
-          Click a concept to see where it shows up
+          Hover or click a concept to trace its links
         </p>
       </div>
 
       {/* Desktop: positioned graph */}
-      <div className="relative hidden lg:block h-[440px] mt-6">
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+      <div ref={canvasRef} className="relative hidden lg:block h-[440px] mt-6">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${size.w} ${size.h}`}
+          aria-hidden
+        >
           {EDGES.map(([a, b]) => {
-            const from = BY_ID[a]
-            const to = BY_ID[b]
+            const from = px(BY_ID[a])
+            const to = px(BY_ID[b])
             const lit = focus !== null && (a === focus || b === focus)
             return (
               <line
@@ -286,14 +356,57 @@ export function ConceptNetwork() {
                 y1={from.y}
                 x2={to.x}
                 y2={to.y}
-                vectorEffect="non-scaling-stroke"
-                stroke={lit ? '#ff4829' : '#171412'}
-                strokeOpacity={lit ? 0.9 : focus ? 0.08 : 0.22}
-                strokeWidth={lit ? 1.75 : 1}
-                className="transition-all duration-200"
+                stroke="#171412"
+                strokeOpacity={lit ? 0 : focus ? 0.07 : 0.28}
+                strokeWidth={1}
+                strokeDasharray="3 6"
+                className="cn-flow transition-[stroke-opacity] duration-300"
               />
             )
           })}
+
+          {focus && (
+            <g key={focus}>
+              {neighborList.map((id, i) => {
+                const from = px(BY_ID[focus])
+                const to = px(BY_ID[id])
+                const path = `M ${from.x} ${from.y} L ${to.x} ${to.y}`
+                return (
+                  <g key={id}>
+                    <path
+                      d={path}
+                      pathLength={1}
+                      fill="none"
+                      stroke="#ff4829"
+                      strokeWidth={1.75}
+                      className="cn-draw"
+                      style={{ animationDelay: `${i * 70}ms` }}
+                    />
+                    {!reducedMotion && (
+                      <>
+                        <circle r={7} fill="#ff4829" opacity={0.18}>
+                          <animateMotion
+                            dur="1.6s"
+                            begin={`${0.35 + i * 0.12}s`}
+                            repeatCount="indefinite"
+                            path={path}
+                          />
+                        </circle>
+                        <circle r={3} fill="#ff4829">
+                          <animateMotion
+                            dur="1.6s"
+                            begin={`${0.35 + i * 0.12}s`}
+                            repeatCount="indefinite"
+                            path={path}
+                          />
+                        </circle>
+                      </>
+                    )}
+                  </g>
+                )
+              })}
+            </g>
+          )}
         </svg>
         {CONCEPTS.map(c => renderNode(c, true))}
       </div>
@@ -303,7 +416,7 @@ export function ConceptNetwork() {
 
       <div className="mt-6 pt-5 border-t border-[#171412]/10 min-h-[132px]" aria-live="polite">
         {active ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div key={active.id} className="cn-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-4">
               <p className="font-ea-display text-xl font-bold text-[#171412]">{active.label}</p>
               <p className="mt-1.5 text-sm text-[#171412]/80 leading-relaxed">{active.summary}</p>
@@ -324,10 +437,10 @@ export function ConceptNetwork() {
               </p>
             </div>
             <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {active.links.map(link => {
+              {active.links.map(resolveLink).map((link, i) => {
                 const external = link.href.startsWith('http')
                 return (
-                  <li key={link.label + link.href}>
+                  <li key={link.label + link.href} className="cn-panel" style={{ animationDelay: `${i * 50}ms` }}>
                     <a
                       href={link.href}
                       target={external ? '_blank' : undefined}
@@ -335,7 +448,7 @@ export function ConceptNetwork() {
                       className="group flex items-center justify-between gap-3 h-full px-4 py-3 rounded-lg border border-[#171412]/12 bg-[#fbf9f5] text-sm text-[#171412] hover:border-[#171412] hover:bg-[#171412] hover:text-[#f6f4f0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4829]"
                     >
                       <span>{link.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#ff4829]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#ff4829] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   </li>
                 )
@@ -344,8 +457,8 @@ export function ConceptNetwork() {
           </div>
         ) : (
           <p className="text-sm text-[#77716e]">
-            Each box is a research concept. Boxed concepts with icons are my core areas; lighter ones are related
-            areas. Pick one to see the papers, projects, and roles behind it.
+            Each box is a research concept. Boxes with icons are my core areas; lighter ones are related areas. Pick
+            one to see the papers, projects, and roles behind it.
           </p>
         )}
       </div>

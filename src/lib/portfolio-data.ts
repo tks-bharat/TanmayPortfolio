@@ -276,7 +276,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "persuasion-dynamics",
     track: "research",
     title: "Persuasion Dynamics Workbench",
-    category: "Independent Research · EACL 2027 Demo Track (Accepted)",
+    category: "Independent Research · EACL 2027 System Demonstrations (Accepted)",
     period: "2026",
     metric: "150 Multi-Agent Debates · 900 Turns",
     description:
@@ -413,6 +413,7 @@ export const SKILLS = {
     "Knowledge Graphs",
     "Reinforcement Learning (GRPO / LoRA)",
     "Natural Language Processing",
+    "Multi-Agent LLM Systems",
     "Hugging Face Transformers",
     "Deep Learning & OpenCV",
   ],

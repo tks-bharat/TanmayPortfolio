@@ -17,6 +17,17 @@ const RESEARCH_BOOKS: EliasBook[] = [
     text: 'Reduced entity hallucination from 0.90 to 0.35 in ablations via knowledge-graph activation steering while reporting null stylometric shifts.',
   },
   {
+    label: 'EACL 2027 · Accepted',
+    title: 'Persuasion Dynamics',
+    coverLines: ['Persuasion', 'Dynamics'],
+    topics: ['Multi-Agent LLMs', 'System Demo'],
+    art: 'sunrise',
+    colors: { cover: '#3a1f1a', type: '#f6f4f0', spine: '#ff4829' },
+    chapter: 'System Demonstrations Track',
+    chapterTitle: 'Persuasion Dynamics Workbench',
+    text: 'Sole-authored open-source workbench tracking stance shifts, concessions, and rhetoric across 150 multi-agent LLM debates (900 turns).',
+  },
+  {
     label: 'IEEE TKDE · Preprint',
     title: 'KG-Gated DSR',
     coverLines: ['KG-Gated', 'DSR'],
