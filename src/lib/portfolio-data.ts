@@ -274,17 +274,17 @@ export const PROJECTS: ProjectItem[] = [
     id: "persuasion-dynamics",
     track: "research",
     title: "Persuasion Dynamics Workbench",
-    category: "Independent Research · EACL 2027 Demo Track (Under Review)",
+    category: "Independent Research · EACL 2027 Demo Track (Accepted)",
     period: "2026",
     metric: "150 Multi-Agent Debates · 900 Turns",
     description:
-      "Sole-authored open-source framework modeling stance shifts, concession trajectories, and rhetorical signals across 150 multi-agent LLM debates (900 turns); under review at EACL 2027 System Demonstrations Track.",
+      "Sole-authored open-source framework modeling stance shifts, concession trajectories, and rhetorical signals across 150 multi-agent LLM debates (900 turns); accepted to the EACL 2027 System Demonstrations Track.",
     problem:
       "Lack of reproducible instrumentation to measure persuasion, capitulation, and rhetorical drift across multi-turn LLM debates.",
     solution:
       "Built an extensible debate harness with turn-level stance probes, rhetorical feature extraction, and reproducible multi-agent telemetry.",
     technologies: "Python, Multi-Agent LLMs, NLP Probing, Rhetorical Modeling, Open-Source Workbench",
-    impact: "900 structured debate turns across 150 paired runs; submitted to EACL 2027 System Demonstrations.",
+    impact: "900 structured debate turns across 150 paired runs; accepted to EACL 2027 System Demonstrations.",
     link: "https://github.com/Tanmay-IITDSAI",
     isPrivate: false,
   },
