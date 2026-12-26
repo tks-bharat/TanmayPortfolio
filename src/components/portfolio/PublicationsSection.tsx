@@ -9,6 +9,7 @@ function getLinkLabel(url: string) {
   if (url.includes('springer.com')) return 'Read on Springer'
   if (url.includes('arxiv.org')) return 'Read on arXiv'
   if (url.includes('ieee.org')) return 'Read on IEEE Xplore'
+  if (url.includes('github.io')) return 'View Project Page'
   if (url.includes('github.com')) return 'View on GitHub'
   return 'Read Manuscript'
 }

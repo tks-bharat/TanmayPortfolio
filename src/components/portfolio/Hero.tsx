@@ -28,15 +28,15 @@ const RESEARCH_BOOKS: EliasBook[] = [
     text: 'Defactualize–Steer–Rehydrate gating evaluated across 6 LLaMA models and 1,200 generations with zero placeholder leakage.',
   },
   {
-    label: 'TMLR · In Preparation',
-    title: 'DC-GRPO RL',
-    coverLines: ['DC-GRPO', 'Translation'],
-    topics: ['GRPO / LoRA', 'Reward Audit'],
+    label: 'TMLR · Under Review',
+    title: 'DC-GRPO',
+    coverLines: ['Weight of', 'Consensus'],
+    topics: ['GRPO / S3E', 'Reward Audit'],
     art: 'path',
     colors: { cover: '#282238', type: '#f6f4f0', spine: '#ff4829' },
     chapter: 'Qwen2.5-3B · MATRA Lab',
-    chapterTitle: 'Uncertainty-Conditioned RL',
-    text: 'Audited COMET-22 reward validity with shuffled-reference controls (AUC 0.61–0.62) and caught a TRL/PEFT resume defect in 16 of 28 runs.',
+    chapterTitle: 'The Weight of Consensus',
+    text: 'Consensus-weighted GRPO matches GRPO on a valid reward. A reward-validity gate and a run-integrity audit caught 16 of 28 runs silently reset to their starting weights.',
   },
   {
     label: 'Independent · 2026',
@@ -55,7 +55,7 @@ const FIELD_NOTES = [
   'Reducing entity hallucinations from 0.90 to 0.35 with Knowledge-Graph-guided activation steering — PAKDD 2026, Hong Kong.',
   'Validating 1,200 LLaMA generations across 6 models with zero placeholder leakage in Defactualize–Steer–Rehydrate pipelines.',
   'Ranking #1 at PredictRAM (9.25/10 across 20 SEBI reports) and modeling market regimes at 2.202 Sharpe across 20 years of OHLCV data.',
-  'Auditing COMET-22 reward signals in DC-GRPO and placing top 20% globally in WorldQuant IQC among 73,436 participants.',
+  'Auditing reward validity and run integrity for DC-GRPO (TMLR, under review) and placing top 20% globally in WorldQuant IQC among 73,436 participants.',
 ]
 
 export function Hero() {
